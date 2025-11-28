@@ -1,0 +1,15 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": [
+    "anotherday:fancy_hollow_oak",
+    "anotherday:fancy_hollow_oak_002",
+    "anotherday:fancy_hollow_oak_005",
+    "anotherday:fancy_hollow_oak_0002",
+    "anotherday:hollow_oak",
+    "anotherday:hollow_oak_002",
+    "anotherday:hollow_oak_005",
+    "anotherday:hollow_oak_0002"
+  ],
+  "step": "vegetal_decoration"
+}

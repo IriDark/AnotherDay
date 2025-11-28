@@ -1,11 +1,14 @@
 package github.iri.anotherday.registries.blocks.entities;
 
 import com.google.common.collect.*;
+import github.iri.anotherday.core.*;
 import github.iri.anotherday.registries.*;
 import github.iri.anotherday.registries.blocks.*;
 import github.iri.anotherday.registries.entities.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.sounds.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
@@ -15,10 +18,12 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.gameevent.*;
+import org.jetbrains.annotations.*;
 import pro.komaru.tridot.common.registry.block.entity.*;
 import pro.komaru.tridot.util.*;
 
 import javax.annotation.*;
+import javax.annotation.Nullable;
 import java.util.*;
 
 public class HollowBlockEntity extends BlockEntity implements TickableBlockEntity{
@@ -31,18 +36,6 @@ public class HollowBlockEntity extends BlockEntity implements TickableBlockEntit
 
     public HollowBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(BlockEntitiesRegistry.HOLLOW_BLOCK_ENTITIES.get(), pPos, pBlockState);
-    }
-
-    /**
-     * For block entities, ensures the chunk containing the block entity is saved to disk later - the game won't think it
-     * hasn't changed and skip it.
-     */
-    public void setChanged() {
-        if (this.isFireNearby()) {
-            this.emptyHollow(null, this.level.getBlockState(this.getBlockPos()), ReleaseStatus.EMERGENCY);
-        }
-
-        super.setChanged();
     }
 
     public boolean isFireNearby() {
@@ -225,6 +218,37 @@ public class HollowBlockEntity extends BlockEntity implements TickableBlockEntit
         }
 
         return listtag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket(){
+        return ClientboundBlockEntityDataPacket.create(this, BlockEntity::getUpdateTag);
+    }
+
+    @Override
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt){
+        super.onDataPacket(net, pkt);
+        handleUpdateTag(pkt.getTag());
+    }
+
+    @NotNull
+    @Override
+    public final CompoundTag getUpdateTag(){
+        var tag = new CompoundTag();
+        saveAdditional(tag);
+        return tag;
+    }
+
+    @Override
+    public void setChanged(){
+        if (this.isFireNearby()) {
+            this.emptyHollow(null, this.level.getBlockState(this.getBlockPos()), ReleaseStatus.EMERGENCY);
+        }
+
+        super.setChanged();
+        if(level != null && !level.isClientSide){
+            Util.SUpdateTileEntityPacket(this);
+        }
     }
 
     static void removeIgnoredTags(CompoundTag pTag) {

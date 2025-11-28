@@ -1,9 +1,11 @@
 package github.iri.anotherday;
 
 import com.mojang.logging.LogUtils;
+import github.iri.anotherday.client.*;
 import github.iri.anotherday.core.config.*;
 import github.iri.anotherday.core.data.*;
 import github.iri.anotherday.core.data.base.*;
+import github.iri.anotherday.core.level.*;
 import github.iri.anotherday.registries.*;
 import github.iri.anotherday.registries.entities.*;
 import net.minecraft.data.*;
@@ -32,10 +34,12 @@ public class AnotherDay{
     public AnotherDay(){
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         EntityTypeRegistry.register(modEventBus);
+        ParticleRegistry.register(modEventBus);
         BlockRegistry.load(modEventBus);
         ItemRegistry.load(modEventBus);
         BlockEntitiesRegistry.register(modEventBus);
         MiscRegistry.init(modEventBus);
+        LevelGen.init(modEventBus);
         TabRegistry.CREATIVE_MODE_TABS.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(this);

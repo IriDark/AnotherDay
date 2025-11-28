@@ -3,8 +3,12 @@ package github.iri.anotherday.core.data;
 import github.iri.anotherday.registries.*;
 import net.minecraft.data.loot.*;
 import net.minecraft.world.flag.*;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.storage.loot.*;
+import net.minecraft.world.level.storage.loot.entries.*;
+import net.minecraft.world.level.storage.loot.functions.*;
+import net.minecraft.world.level.storage.loot.providers.number.*;
 
 import java.util.*;
 import java.util.function.*;
@@ -34,6 +38,8 @@ public class LootTableSubprovider extends BlockLootSubProvider{
     @Override
     protected void generate(){
         this.dropSelf(BlockRegistry.oakHollow.get());
+        this.dropSelf(BlockRegistry.pebbles.get());
         this.dropSelf(BlockRegistry.spruceHollow.get());
+        this.add(BlockRegistry.sticks.get(), (s) -> createShearsDispatchTable(s, this.applyExplosionDecay(s, LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
     }
 }

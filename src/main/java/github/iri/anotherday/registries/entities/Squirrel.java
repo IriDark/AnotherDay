@@ -37,6 +37,7 @@ public class Squirrel extends Animal{
     private final int pathfindToHomeDistance = 24;
     private int cooldownBeforeLocatingNewHome;
     private int stayOutOfHomeCountdown;
+    private boolean isPanicking;
 
     @Nullable
     private BlockPos homePos;
@@ -87,7 +88,7 @@ public class Squirrel extends Animal{
 
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1.4D));
+        this.goalSelector.addGoal(1, new SquirrelPanicGoal(this, 2D));
         this.goalSelector.addGoal(1, new EnterHomeGoal());
         this.goalSelector.addGoal(2, new LocateNewHomeGoal());
         this.goalSelector.addGoal(1, new SquirrelWanderGoal());
@@ -111,7 +112,7 @@ public class Squirrel extends Animal{
             boolean flag = this.level().isRaining() || this.level().isNight();
             return flag && !this.isHomeNearFire();
         } else {
-            return false;
+            return this.isPanicking();
         }
     }
 
@@ -131,6 +132,10 @@ public class Squirrel extends Animal{
         } else {
             return false;
         }
+    }
+
+    public boolean isPanicking(){
+        return isPanicking;
     }
 
     @VisibleForDebug
@@ -154,6 +159,7 @@ public class Squirrel extends Animal{
             pCompound.put("HomePos", NbtUtils.writeBlockPos(this.getHomePos()));
         }
 
+        pCompound.putBoolean("Panic", this.isPanicking);
         pCompound.putInt("CannotEnterHomeTicks", this.stayOutOfHomeCountdown);
     }
 
@@ -164,6 +170,7 @@ public class Squirrel extends Animal{
             this.homePos = NbtUtils.readBlockPos(pCompound.getCompound("HomePos"));
         }
 
+        this.isPanicking = pCompound.getBoolean("Panic");
         this.stayOutOfHomeCountdown = pCompound.getInt("CannotEnterHomeTicks");
     }
 
@@ -219,7 +226,7 @@ public class Squirrel extends Animal{
         Vec3 vec31 = LandRandomPos.getPosTowards(this, 16, 16, vec3);
         if (vec31 != null) {
             this.navigation.setMaxVisitedNodesMultiplier(0.5F);
-            this.navigation.moveTo(vec31.x, vec31.y, vec31.z, 1.0D);
+            this.navigation.moveTo(this.navigation.createPath(vec31.x, vec31.y, vec31.z, 0), 1.0D);
         }
     }
 
@@ -411,8 +418,6 @@ public class Squirrel extends Animal{
         public void start() {
             Squirrel.this.cooldownBeforeLocatingNewHome = 200;
             List<BlockPos> list = this.findNearbyHome();
-            AnotherDay.LOGGER.debug("list {}", list);
-
             if (!list.isEmpty()) {
                 for(BlockPos blockpos : list) {
                     if (!Squirrel.this.goToHomeGoal.isTargetBlacklisted(blockpos)) {
@@ -431,6 +436,29 @@ public class Squirrel extends Animal{
             PoiManager poimanager = ((ServerLevel)Squirrel.this.level()).getPoiManager();
             Stream<PoiRecord> stream = poimanager.getInRange((p) -> p.is(TagsRegistry.SQUIRREL_HOME), blockpos, Squirrel.this.homeSearchDistance, PoiManager.Occupancy.ANY);
             return stream.map(PoiRecord::getPos).filter(Squirrel.this::doesHomeHaveSpace).sorted(Comparator.comparingDouble((p) -> p.distSqr(blockpos))).collect(Collectors.toList());
+        }
+    }
+
+    class SquirrelPanicGoal extends PanicGoal {
+        public SquirrelPanicGoal(PathfinderMob pMob, double pSpeedModifier){
+            super(pMob, pSpeedModifier);
+        }
+
+        @Override
+        public void start(){
+            isPanicking = true;
+            super.start();
+        }
+
+        @Override
+        public void stop(){
+            isPanicking = false;
+            super.stop();
+        }
+
+        @Override
+        protected boolean findRandomPosition(){
+            return wantsHome();
         }
     }
 
@@ -462,7 +490,6 @@ public class Squirrel extends Animal{
             if (vec3 != null) {
                 Squirrel.this.navigation.moveTo(Squirrel.this.navigation.createPath(BlockPos.containing(vec3), 0), 1.0D);
             }
-
         }
 
         @Nullable

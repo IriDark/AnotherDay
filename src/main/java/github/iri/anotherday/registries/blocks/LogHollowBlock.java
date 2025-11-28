@@ -1,9 +1,11 @@
 package github.iri.anotherday.registries.blocks;
 
+import github.iri.anotherday.client.*;
 import github.iri.anotherday.registries.*;
 import github.iri.anotherday.registries.blocks.entities.*;
 import github.iri.anotherday.registries.blocks.entities.HollowBlockEntity.*;
 import net.minecraft.core.*;
+import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.boss.wither.*;
 import net.minecraft.world.entity.item.*;
@@ -20,7 +22,11 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.parameters.*;
+import pro.komaru.tridot.client.gfx.particle.*;
+import pro.komaru.tridot.client.gfx.particle.data.*;
 import pro.komaru.tridot.common.registry.block.entity.*;
+import pro.komaru.tridot.util.*;
+import pro.komaru.tridot.util.math.*;
 
 import javax.annotation.*;
 import java.util.*;
@@ -63,6 +69,23 @@ public class LogHollowBlock extends BaseEntityBlock{
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
         return TickableBlockEntity.getTickerHelper();
+    }
+
+    @Override
+    public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom){
+        super.animateTick(pState, pLevel, pPos, pRandom);
+        if(pLevel.getBlockEntity(pPos) instanceof HollowBlockEntity hollow){
+            if(!hollow.isEmpty() && Tmp.rnd.fiftyFifty()) {
+                ParticleBuilder.create(ParticleRegistry.SLEEP)
+                .setVelocity(0, 0.0325, 0)
+                .randomOffset(0.5, 0)
+                .setLifetime(35)
+                .setScaleData(GenericParticleData.create(0.075f, 0.095f, 0).setEasing(Interp.sine).build())
+                .setTransparencyData(GenericParticleData.create(0.75f, 0.5f, 0).setEasing(Interp.sine).build())
+                .disablePhysics()
+                .spawn(pLevel, pPos.getX()  + 0.5f, pPos.getY() + 1, pPos.getZ() + 0.5f);
+            }
+        }
     }
 
     public List<ItemStack> getDrops(BlockState pState, LootParams.Builder pParams) {

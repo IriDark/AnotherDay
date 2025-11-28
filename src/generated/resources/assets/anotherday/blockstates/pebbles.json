@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "count=0,facing=east": {
+      "model": "anotherday:block/pebbles_0",
+      "y": 90
+    },
+    "count=0,facing=north": {
+      "model": "anotherday:block/pebbles_0"
+    },
+    "count=0,facing=south": {
+      "model": "anotherday:block/pebbles_0",
+      "y": 180
+    },
+    "count=0,facing=west": {
+      "model": "anotherday:block/pebbles_0",
+      "y": 270
+    },
+    "count=1,facing=east": {
+      "model": "anotherday:block/pebbles_1",
+      "y": 90
+    },
+    "count=1,facing=north": {
+      "model": "anotherday:block/pebbles_1"
+    },
+    "count=1,facing=south": {
+      "model": "anotherday:block/pebbles_1",
+      "y": 180
+    },
+    "count=1,facing=west": {
+      "model": "anotherday:block/pebbles_1",
+      "y": 270
+    },
+    "count=2,facing=east": {
+      "model": "anotherday:block/pebbles_2",
+      "y": 90
+    },
+    "count=2,facing=north": {
+      "model": "anotherday:block/pebbles_2"
+    },
+    "count=2,facing=south": {
+      "model": "anotherday:block/pebbles_2",
+      "y": 180
+    },
+    "count=2,facing=west": {
+      "model": "anotherday:block/pebbles_2",
+      "y": 270
+    },
+    "count=3,facing=east": {
+      "model": "anotherday:block/pebbles_3",
+      "y": 90
+    },
+    "count=3,facing=north": {
+      "model": "anotherday:block/pebbles_3"
+    },
+    "count=3,facing=south": {
+      "model": "anotherday:block/pebbles_3",
+      "y": 180
+    },
+    "count=3,facing=west": {
+      "model": "anotherday:block/pebbles_3",
+      "y": 270
+    }
+  }
+}

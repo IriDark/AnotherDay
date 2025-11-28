@@ -1,0 +1,6 @@
+{
+  "parent": "anotherday:block/plane",
+  "textures": {
+    "all": "anotherday:block/pebbles_2"
+  }
+}

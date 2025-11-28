@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "broken=false,facing=east": {
+      "model": "anotherday:block/sticks",
+      "y": 90
+    },
+    "broken=false,facing=north": {
+      "model": "anotherday:block/sticks"
+    },
+    "broken=false,facing=south": {
+      "model": "anotherday:block/sticks",
+      "y": 180
+    },
+    "broken=false,facing=west": {
+      "model": "anotherday:block/sticks",
+      "y": 270
+    },
+    "broken=true,facing=east": {
+      "model": "anotherday:block/broken_sticks",
+      "y": 90
+    },
+    "broken=true,facing=north": {
+      "model": "anotherday:block/broken_sticks"
+    },
+    "broken=true,facing=south": {
+      "model": "anotherday:block/broken_sticks",
+      "y": 180
+    },
+    "broken=true,facing=west": {
+      "model": "anotherday:block/broken_sticks",
+      "y": 270
+    }
+  }
+}

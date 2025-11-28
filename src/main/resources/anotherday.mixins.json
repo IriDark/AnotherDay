@@ -1,10 +1,11 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "github.iri.anotherday.mixin",
+  "package": "github.iri.anotherday.core.mixin",
   "compatibilityLevel": "JAVA_8",
   "refmap": "anotherday.refmap.json",
   "mixins": [
+    "FoxMixin"
   ],
   "client": [
   ],

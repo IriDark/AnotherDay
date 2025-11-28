@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_taiga",
+  "features": [
+    "anotherday:hollow_spruce",
+    "anotherday:hollow_spruce_002",
+    "anotherday:hollow_spruce_005",
+    "anotherday:hollow_spruce_0002"
+  ],
+  "step": "vegetal_decoration"
+}

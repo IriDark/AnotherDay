@@ -1,9 +1,11 @@
 package github.iri.anotherday;
 
+import github.iri.anotherday.client.*;
 import github.iri.anotherday.client.render.*;
 import github.iri.anotherday.registries.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraftforge.api.distmarker.*;
+import net.minecraftforge.client.event.*;
 import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.*;
 import net.minecraftforge.fml.event.lifecycle.*;
@@ -17,6 +19,12 @@ public class AnotherDayClient{
 
     @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class RegistryEvents{
+
+        @OnlyIn(Dist.CLIENT)
+        @SubscribeEvent
+        public static void registerFactories(RegisterParticleProvidersEvent event){
+            ParticleRegistry.registerParticleFactory(event);
+        }
 
         @SubscribeEvent
         public static void doClientStuff(FMLClientSetupEvent event){
